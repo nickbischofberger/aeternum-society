@@ -4,251 +4,212 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aeternum Society</title>
-<meta name="claude:search" content="One-page website of the Aeternum Society, a gentlemen's club. It shows the next event, past events with black and white photos, the full rulebook in seven chapters that open and close, and a log of club decisions. Silver sky, alpine panorama and deep green, with classic serif titles. Also known as club website, club rules, guidelines page.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#e6e7e6">
+<meta name="theme-color" content="#10251c">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A gentlemen's club for ambitious young professionals. Since 2022.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="preload" href="gilda-display.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--green:#10251c;--deep:#0d1a15;--sky:#e6e7e6;--paper:#f6f7f6;--ink:#17201c;--soft:#4d5a54;--mist:#c3cdc8;--brass:#c6a663;--brassdark:#7a5f22;--rule:#cfd5d2}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,4.6vw,52px)}
-p{margin:0}a{color:inherit}img{display:block;max-width:100%}
-.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,20px)}
-.band{padding-block:clamp(56px,8vw,112px)}
-:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@font-face{font-family:"Gilda Display";src:url(gilda-display.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--green:#10251c;--stone:#e4e5df;--sand:#d3d3c4;--light:#e3e3d8;--ink:#14211b;--soft:#46554d;--line:#a9b0a6;--hair:#c8cbc2;
+--gutter:max(4vw,20px);--section:clamp(64px,8vw,112px);
+--h1:clamp(39px,5.3vw,72px);--h2:clamp(34px,4vw,52px);--h3:clamp(25px,2.4vw,30px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;interpolate-size:allow-keywords;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:var(--green);color:var(--light);font:400 18px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}h1,h2,h3,h4,.why b,.fee b,.aim li{font-family:"Gilda Display",Georgia,serif;font-weight:400;letter-spacing:-.01em}h1,h2,h3{text-wrap:balance}
+ul,ol{list-style:none}img,svg{display:block}a{color:inherit}
+h2{font-size:var(--h2);line-height:1.08;text-align:center}
+section{padding:var(--section) var(--gutter)}
+.stone{background:var(--stone);color:var(--ink)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+.top{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px var(--gutter);color:#fff;transition:background-color .2s}
+.top.solid{background:var(--green)}
+.top a{display:inline-flex;align-items:center;min-height:48px;text-decoration:none}
+.top nav{display:flex;gap:clamp(18px,3vw,40px);font-size:16px}
+.top nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.top .mark{height:44px;width:auto}
+
+.hero{position:relative;padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(600px,min(67vw,100svh),940px)}
+.hero img{position:absolute;inset:0 0 auto;width:100%;height:auto}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(16,20,18,.7),rgba(16,20,18,0) 24%,rgba(16,37,28,0) 40%,rgba(16,37,28,.95) 76%,#10251c)}
+.hero div{position:relative;z-index:2;padding:0 var(--gutter) clamp(40px,4.4vw,60px)}
+.hero h1{max-width:14em;font-size:var(--h1);line-height:1.05;color:#fff}
+.hero p{margin-top:20px;max-width:27em}
+@media(max-width:760px){.hero{min-height:0;padding-top:64px}.hero img{position:static}.hero::before{display:none}.hero div{padding-top:36px}}
+
+.why h2{max-width:15em;margin:auto}
+.why>p{margin:26px auto 0;max-width:36em;text-align:center;font-size:clamp(18px,1.6vw,20px);text-wrap:pretty}
+.why ul{max-width:1080px;margin:clamp(40px,5vw,64px) auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.why li{border-top:1px solid var(--line);padding:18px 0 0}.why b{display:block;font-size:25px;line-height:1.3;margin-bottom:6px}
+.why+.events{padding-top:clamp(16px,3vw,40px)}
+@media(max-width:760px){.why ul{grid-template-columns:1fr}.why li{padding:16px 0 20px}}
+
+.events>div{max-width:1080px;margin:clamp(40px,5vw,64px) auto 0;display:grid;gap:clamp(60px,7vw,96px);text-align:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:26px}
+.pair img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#c9ccc5}
+.wide .pair img{aspect-ratio:11/7}
+.events h3{font-size:var(--h3);line-height:1.2;}
+.events p{margin:8px auto 0;max-width:38em;text-wrap:balance}
+.meta{color:var(--soft)}
+.next{border-top:1px solid var(--line);padding-top:clamp(48px,6vw,80px)}
+@media(max-width:700px){.pair{grid-template-columns:1fr}}
+
+.join{padding-block:clamp(80px,10vw,144px);text-align:center}
+.join h2{font-size:clamp(40px,5.6vw,76px);line-height:1.05;}
+.join p{margin:26px auto 0;max-width:34em;font-size:clamp(18px,1.6vw,20px);text-wrap:balance}
+
+.guide>div{max-width:1080px;margin:auto}
+.lead{margin:16px 0 0;text-align:center;color:var(--soft)}
+#all{display:block;margin:10px auto clamp(28px,3.4vw,44px);min-height:48px;padding:0 12px;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;cursor:pointer}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary,.in{--cols:minmax(0,300px) minmax(0,1fr)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:var(--cols) 20px;gap:4px 40px;align-items:baseline;padding:24px 0}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:27px;line-height:1.25}
+summary i{align-self:center;width:20px;height:20px;background:linear-gradient(currentColor,currentColor) center/18px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 18px no-repeat}
+details[open] summary i{background-size:18px 1.5px,0 0}
+summary:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+details::details-content{height:0;overflow:clip;transition:height .28s ease,content-visibility .28s allow-discrete}
+details[open]::details-content{height:auto}
+.in{margin-left:340px;padding:8px 0 56px}
+.in section{padding:0;margin-top:48px}.in section:first-child{margin-top:0}
+.in h4{font-size:23px;line-height:1.3;margin:0 0 10px}
+.in dl{margin:0}
+.in dl>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:2px 28px;padding:13px 0;border-top:1px solid var(--hair)}
+.in dl>div:first-child{border-top:0}section>dl>div:first-child{border-top:1px solid var(--hair)!important}
+dt{font-weight:600}dt small,.plain small,.steps small{display:block;font-weight:400;font-size:15px;color:var(--soft)}dt em{display:block;font-style:normal;font-weight:400;color:var(--soft)}
+dd{margin:0;max-width:34em;text-wrap:pretty}dd li+li{margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.two>div{grid-template-columns:minmax(0,1fr)!important;align-content:start}.two>div:nth-child(2){border-top:1px solid var(--hair)!important}
+.plain li{padding:13px 0;border-top:1px solid var(--hair);text-wrap:pretty}
+.aim li{font-size:25px;line-height:1.35;padding:9px 0}
+.fee{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin:4px 0 26px}
+.fee b{display:block;font-size:34px;line-height:1.2;margin-bottom:4px;white-space:nowrap}.fee span{color:var(--soft)}
+.steps{counter-reset:s;margin-top:18px}
+.steps li{counter-increment:s;position:relative;padding:0 0 26px 54px;max-width:40em}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-3px;width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:18px/1 "Gilda Display",Georgia,serif;font-variant-numeric:lining-nums}
+.steps li::after{content:"";position:absolute;left:17px;top:36px;bottom:9px;border-left:1px solid var(--line)}
+.steps li:last-child{padding-bottom:0}.steps li:last-child::after{display:none}
+.steps b{font-weight:600}.steps span{display:block}.steps small{display:inline;margin-left:8px}
+@media(max-width:860px){
+summary{grid-template-columns:minmax(0,1fr) 20px;padding:20px 0}summary h3{font-size:25px}summary span{grid-area:2/1}summary i{grid-area:1/2/3/3}
+.in{margin-left:0;padding:10px 0 48px}}
+@media(max-width:560px){
+.in dl>div{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:1fr}
+.fee{grid-template-columns:1fr;gap:16px}.steps small{display:block;margin:0}}
+
+footer{padding:clamp(64px,7vw,100px) 20px;text-align:center;color:var(--sand)}
+footer svg{height:220px;width:auto;margin:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,details::details-content{transition:none!important}}
 </style>
 </head>
 <body>
-
-<style>
-.top{position:sticky;top:0;z-index:5;background:var(--sky);border-bottom:1px solid #d3d6d4}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.top a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.brand{gap:12px;white-space:nowrap}
-.mark{display:block;height:32px;width:auto;flex:none}
-.logo{font:400 16px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.04em}
-.top nav{display:flex;gap:clamp(14px,3vw,36px)}
-.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
-@media(max-width:560px){.brand{gap:9px}.logo{font-size:13px}.mark{height:28px}.top nav{font-size:15px}.top nav .opt{display:none}}
-</style>
-<header class="top"><div class="wrap">
-  <a class="brand" href="#top" aria-label="Aeternum Society, to the top"><svg class="mark" viewBox="0 6 204 268" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="14" stroke-miterlimit="9"><path d="M20 92 76 103 176 202 184 260 128 249 28 150Z"/><path d="M184 92 128 103 28 202 20 260 76 249 176 150Z"/></g><path fill="currentColor" d="M53 30h13v18h28V16h16v32h28V30h13v33H53Z"/></svg><span class="logo">ÆTERNUM SOCIETY</span></a>
-  <nav aria-label="Main"><a class="opt" href="#next">Next event</a><a href="#events">Events</a><a href="#rulebook">Rulebook</a></nav>
-</div></header>
-
+<header class="top">
+  <a href="#top" aria-label="Aeternum Society, to the top"><svg class="mark" viewBox="0 6 204 268" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="14" stroke-miterlimit="9"><path d="M20 92 76 103 176 202 184 260 128 249 28 150Z"/><path d="M184 92 128 103 28 202 20 260 76 249 176 150Z"/></g><path fill="currentColor" d="M53 30h13v18h28V16h16v32h28V30h13v33H53Z"/></svg></a>
+  <nav aria-label="Main"><a href="#events">Events</a><a href="#join">Joining</a><a href="#guidelines">Guidelines</a></nav>
+</header>
 <main id="top">
-<style>
-.hero{background:var(--sky);text-align:center;padding-top:clamp(48px,8vh,104px);overflow:hidden}
-.hero h1{font-size:clamp(46px,10vw,124px);letter-spacing:-.01em;line-height:1}
-.hero .wrap>p{font-size:clamp(18px,2vw,21px);max-width:34em;margin:22px auto 0;color:#2f3a35;text-wrap:balance}
-.go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--green);text-decoration:none;font-weight:600;background:none;color:var(--green);font-size:16px;font-family:inherit;cursor:pointer}
-.btn.full{background:var(--green);color:#fff}.btn:hover{background:var(--deep);color:#fff}
-.alps{position:relative;margin-top:16px;height:clamp(230px,40vh,470px);background:url(img/alps.jpg) 42% bottom/cover}
-.alps::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--sky),#e6e7e600 24%,#10251c00 62%,var(--green))}
-</style>
-<section class="hero"><div class="wrap">
-  <h1>Aeternum Society</h1>
-  <p>A gentlemen's club for ambitious young professionals. Since 2022, we build lasting relationships through once-in-a-lifetime events.</p>
-  <div class="go"><a class="btn full" href="#rulebook">Read the rulebook</a><a class="btn" href="#events">See past events</a></div>
-</div><div class="alps" role="img" aria-label="Eiger, Mönch and Jungfrau in black and white"></div></section>
-
-<style>
-.next{background:var(--green);color:#fff}
-.next .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
-.next p{color:var(--mist);margin-top:18px;max-width:32em}
-.next dl{margin:0;display:grid}
-.next dl div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-top:1px solid #ffffff30}
-.next dt{color:var(--mist)}.next dd{margin:0;font:clamp(21px,2.3vw,27px) "Libre Caslon Text",Georgia,serif;text-align:right}
-@media(max-width:760px){.next .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="next band" id="next"><div class="wrap">
-  <div><h2>Next event</h2><p>The date is set with a poll in the members' chat. The organiser announces the event there and decides how much to reveal.</p></div>
-  <dl><div><dt>Organiser</dt><dd>Sebastian R.</dd></div><div><dt>Date</dt><dd>Not yet set</dd></div><div><dt>Rhythm</dt><dd>2 events a year</dd></div></dl>
-</div></section>
-
-<style>
-.events{background:var(--deep);color:#fff}
-.ev{padding-top:clamp(44px,6vw,76px)}
-.ev header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px clamp(24px,5vw,72px);margin-bottom:24px}
-.ev h3{font-size:clamp(27px,3.2vw,38px)}
-.ev time{display:block;color:var(--brass);margin-bottom:6px}
-.ev header p{color:var(--mist);align-self:end;max-width:38em}.ev header span{color:#fff;display:block;margin-top:4px}
-.ph{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#22332c}
-.wide .ph img{aspect-ratio:11/7}
-@media(max-width:760px){.ev header,.ph{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="events band" id="events"><div class="wrap">
-  <h2>Past events</h2>
-
-  <article class="ev"><header><div><time datetime="2026-11-20">20 to 22 November 2026</time><h3>Buggy tour in Lisbon</h3></div>
-  <p>Off-road buggies on sandy tracks and through pine woods near Lisbon.<span>Hosts: Gil, Flo</span></p></header>
-  <div class="ph"><img src="lisbon-1.jpg" alt="Members with helmets on and around two off-road buggies"><img src="img/lisbon-2.jpg" alt="Buggy ahead on a sandy track"></div></article>
-
-  <article class="ev"><header><div><time datetime="2026-04-17">17 to 19 April 2026</time><h3>Black tie in Cambridge</h3></div>
-  <p>A walk through a historic college court and an evening in black tie in the wood-panelled hall.<span>Hosts: Levi, Seb</span></p></header>
-  <div class="ph"><img src="img/cambridge-1.jpg" loading="lazy" alt="Members in black tie in the college hall"><img src="cambridge-2.jpg" loading="lazy" alt="Members in dinner jackets in the college court"></div></article>
-
-  <article class="ev"><header><div><time datetime="2025-09-19">19 to 21 September 2025</time><h3>Yacht cruise in Cannes</h3></div>
-  <p>A private yacht along the coast, snorkelling in clear water and an evening in an Italian pizzeria.<span>Hosts: Gil, Flo</span></p></header>
-  <div class="ph"><img src="img/cannes-1.jpg" alt="Members on the quay in Cannes in front of the yacht"><img src="cannes-2.jpg" alt="Members on the bow of the yacht at sea"></div></article>
-
-  <article class="ev"><header><div><time datetime="2025-05-09">9 to 11 May 2025</time><h3>Shooting in Copenhagen</h3></div>
-  <p>Clay pigeon shooting, a round of golf and private drinks in a leather-clad lounge.<span>Hosts: Hannes, Nick</span></p></header>
-  <div class="ph"><img src="copenhagen-1.jpg" loading="lazy" alt="Members in a private lounge in Copenhagen"><img src="copenhagen-2.jpg" loading="lazy" alt="Members at the clay pigeon range"></div></article>
-
-  <article class="ev"><header><div><time datetime="2024-11-22">22 to 24 November 2024</time><h3>Flying and wine tasting in Bozen</h3></div>
-  <p>A private helicopter flight over the Dolomites, then a tour and tasting at the St. Michael-Eppan winery in South Tyrol.<span>Hosts: Max, Seb</span></p></header>
-  <div class="ph"><img src="bozen-1.jpg" loading="lazy" alt="Members in the barrel cellar of the winery"><img src="bozen-2.jpg" loading="lazy" alt="Members in front of the helicopter"></div></article>
-
-  <article class="ev wide"><header><div><time datetime="2024-04-11">11 to 13 April 2024</time><h3>The Grand National</h3></div>
-  <p>The famous horse race at Aintree Racecourse near Liverpool.<span>Hosts: Flo, Nick</span></p></header>
-  <div class="ph"><img src="aintree-1.jpg" loading="lazy" alt="Members at the racecourse in suits"><img src="aintree-2.jpg" loading="lazy" alt="Members in suits before the race"></div></article>
-
-  <article class="ev"><header><div><time datetime="2023-09-29">29 September to 1 October 2023</time><h3>Sailing on Lake Starnberg</h3></div>
-  <p>A sailing trip on the Starnberger See in Bavaria.<span>Hosts: Leo, Jojo</span></p></header>
-  <div class="ph"><img src="starnberg-1.jpg" loading="lazy" alt="Members on the sailing boat"><img src="starnberg-2.jpg" loading="lazy" alt="Members at minigolf by the lake"></div></article>
-
-  <article class="ev"><header><div><time datetime="2023-03-03">3 to 5 March 2023</time><h3>Alpine skiing</h3></div>
-  <p>A ski weekend in the Swiss Alps with wellness and a steakhouse dinner.<span>Hosts: Nick, Flo</span></p></header>
-  <div class="ph"><img src="img/ski-1.jpg" loading="lazy" alt="Members on the slope in the sun"><img src="img/ski-2.jpg" loading="lazy" alt="Members on the chairlift"></div></article>
-</div></section>
-
-<style>
-.book .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,6vw,88px);align-items:start}
-.side{position:sticky;top:104px}
-.side p{margin:18px 0 24px;color:var(--soft)}
-details{border-top:1px solid var(--rule)}details:last-child{border-bottom:1px solid var(--rule)}
-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:4px 20px;padding:22px 0;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary h3{font-size:clamp(25px,2.8vw,32px)}
-summary span{grid-column:1;color:var(--soft)}
-summary::after{content:"";grid-column:2;grid-row:1/3;width:14px;height:14px;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:center;transition:transform .2s}
-details[open] summary::after{transform:rotate(225deg)}
-summary:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-.in{padding:2px 0 34px}
-.in h4{font:600 17px/1.4 "Source Sans 3",sans-serif;margin:28px 0 8px}
-.in>h4:first-child{margin-top:0}
-.in ul{margin:0;padding:0;list-style:none}
-.in li{padding:10px 0;border-top:1px solid #e3e7e5}.in li:first-child{border:0;padding-top:0}
-.in li b,.in dt{font-weight:600}
-.new{color:var(--brassdark);font-weight:600;font-size:15px;white-space:nowrap}
-.fee{display:flex;flex-wrap:wrap;gap:8px 44px;margin-bottom:22px}
-.fee b{display:block;font:400 clamp(30px,4vw,42px)/1.15 "Libre Caslon Display",Georgia,serif}.fee span{color:var(--soft)}
-.steps{counter-reset:s;margin:0;padding:0;list-style:none}
-.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr)}
-.steps li::before{content:counter(s);font:23px/1.2 "Libre Caslon Text",serif;color:var(--brassdark)}
-@media(max-width:860px){.book .wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}}
-</style>
-<section class="book band" id="rulebook"><div class="wrap">
-  <div class="side"><h2>Rulebook</h2><p>Seven chapters explain how the Society works. This version includes the decisions of 22 November 2026.</p><button class="btn" id="all" type="button" aria-expanded="false">Open all chapters</button></div>
+<section class="hero">
+  <img src="img/cambridge-1.jpg" width="1400" height="1050" fetchpriority="high" alt="Eight members in black tie in the wood-panelled college hall">
+  <div><h1>Two weekends a year you will talk about for life</h1>
+  <p>Aeternum Society is a gentlemen's club for ambitious young professionals who have little time and want to spend it with the right people.</p></div>
+</section>
+<section class="why stone" id="why">
+  <h2>Careers fill the calendar. We keep two weekends free for friends.</h2>
+  <p>In this phase of life, work takes up a lot of room. We enjoy that. But good friendships do not happen on the side, so we put them in the diary. Since 2022.</p>
+  <ul>
+    <li><b>Two weekends a year</b>We agree on the dates in a poll, so that you can plan ahead.</li>
+    <li><b>No vacation days</b>As a rule, you need none. We meet on Friday evening.</li>
+    <li><b>Nothing to organise</b>A host takes care of the place, the programme and the food. Until it is your turn.</li>
+  </ul>
+</section>
+<section class="events stone" id="events">
+  <h2>The weekends so far</h2>
+  <div>
+    <article>
+      <div class="pair"><img src="lisbon-1.jpg" width="1200" height="900" loading="lazy" alt="Members with helmets on and around two off-road buggies"><img src="img/lisbon-2.jpg" width="1200" height="900" loading="lazy" alt="Buggy ahead on a sandy track"></div>
+      <h3>Buggy tour in Lisbon</h3>
+      <p>Off-road buggies on sandy tracks and through pine woods near Lisbon.</p>
+      <p class="meta"><time datetime="2026-11-20">20 to 22 November 2026</time>, hosted by Gil and Flo</p>
+    </article>
+    <article>
+      <div class="pair"><img src="img/cambridge-1.jpg" width="1200" height="900" loading="lazy" alt="Members in black tie in the college hall"><img src="cambridge-2.jpg" width="1200" height="900" loading="lazy" alt="Members in dinner jackets in the college court"></div>
+      <h3>Black tie in Cambridge</h3>
+      <p>A walk through a historic college court and an evening in black tie in the wood-panelled hall.</p>
+      <p class="meta"><time datetime="2026-04-17">17 to 19 April 2026</time>, hosted by Levi and Seb</p>
+    </article>
+    <article>
+      <div class="pair"><img src="img/cannes-1.jpg" width="1200" height="900" loading="lazy" alt="Members on the quay in Cannes in front of the yacht"><img src="cannes-2.jpg" width="1200" height="900" loading="lazy" alt="Members on the bow of the yacht at sea"></div>
+      <h3>Yacht cruise in Cannes</h3>
+      <p>A private yacht along the coast, snorkelling in clear water and an evening in an Italian pizzeria.</p>
+      <p class="meta"><time datetime="2025-09-19">19 to 21 September 2025</time>, hosted by Gil and Flo</p>
+    </article>
+    <article>
+      <div class="pair"><img src="copenhagen-1.jpg" width="1200" height="900" loading="lazy" alt="Members in a private lounge in Copenhagen"><img src="copenhagen-2.jpg" width="1200" height="900" loading="lazy" alt="Members at the clay pigeon range"></div>
+      <h3>Shooting in Copenhagen</h3>
+      <p>Clay pigeon shooting, a round of golf and private drinks in a leather-clad lounge.</p>
+      <p class="meta"><time datetime="2025-05-09">9 to 11 May 2025</time>, hosted by Hannes and Nick</p>
+    </article>
+    <article>
+      <div class="pair"><img src="bozen-1.jpg" width="1200" height="900" loading="lazy" alt="Members in the barrel cellar of the winery"><img src="bozen-2.jpg" width="1200" height="900" loading="lazy" alt="Members in front of the helicopter"></div>
+      <h3>Flying and wine tasting in Bozen</h3>
+      <p>A private helicopter flight over the Dolomites, then a tour and tasting at the St. Michael-Eppan winery in South Tyrol.</p>
+      <p class="meta"><time datetime="2024-11-22">22 to 24 November 2024</time>, hosted by Max and Seb</p>
+    </article>
+    <article class="wide">
+      <div class="pair"><img src="aintree-1.jpg" width="1100" height="700" loading="lazy" alt="Members at the racecourse in suits"><img src="aintree-2.jpg" width="1100" height="700" loading="lazy" alt="Members in suits before the race"></div>
+      <h3>The Grand National</h3>
+      <p>The famous horse race at Aintree Racecourse near Liverpool.</p>
+      <p class="meta"><time datetime="2024-04-11">11 to 13 April 2024</time>, hosted by Flo and Nick</p>
+    </article>
+    <article>
+      <div class="pair"><img src="starnberg-1.jpg" width="1200" height="900" loading="lazy" alt="Members on the sailing boat"><img src="starnberg-2.jpg" width="1200" height="900" loading="lazy" alt="Members at minigolf by the lake"></div>
+      <h3>Sailing on Lake Starnberg</h3>
+      <p>A sailing trip on the Starnberger See in Bavaria.</p>
+      <p class="meta"><time datetime="2023-09-29">29 September to 1 October 2023</time>, hosted by Leo and Jojo</p>
+    </article>
+    <article>
+      <div class="pair"><img src="img/ski-1.jpg" width="1200" height="900" loading="lazy" alt="Members on the slope in the sun"><img src="img/ski-2.jpg" width="1200" height="900" loading="lazy" alt="Members on the chairlift"></div>
+      <h3>Alpine skiing</h3>
+      <p>A ski weekend in the Swiss Alps with wellness and a steakhouse dinner.</p>
+      <p class="meta"><time datetime="2023-03-03">3 to 5 March 2023</time>, hosted by Nick and Flo</p>
+    </article>
+    <article class="next" id="next"><h3>And the next one?</h3><p>Sebastian R. is organising it. The date is not set yet, and he decides how much he reveals.</p></article>
+  </div>
+</section>
+<section class="join" id="join">
+  <h2>We don’t accept applications</h2>
+  <p>A member recommends you.</p>
+</section>
+<section class="guide stone" id="guidelines"><div>
+  <h2>Guidelines</h2>
+  <p class="lead">How we do things in the club. Last updated on 22 November 2026.</p>
+  <button id="all" type="button" aria-expanded="false">Open all chapters</button>
   <div id="chapters">
-
-  <details id="purpose" open><summary><h3>Purpose</h3><span>Why the Society exists</span></summary><div class="in"><ul>
-    <li>Build long-lasting relationships</li><li>Grow with and inspire each other</li><li>Experience special events</li><li>Take a break from daily life</li><li>Have fun together</li></ul></div></details>
-
-  <details id="programme"><summary><h3>Programme</h3><span>2 events a year, on weekends</span></summary><div class="in"><ul>
-    <li><b>Frequency.</b> 2 physical events a year, with an equal budget for each.</li>
-    <li><b>Time.</b> Events take place on weekends. As a rule, members need no vacation days.</li>
-    <li><b>Date.</b> Members agree on the date in a poll.</li>
-    <li><b>Announcement.</b> The organiser announces the event in the chat, with as much or as little detail as he wants. There are no virtual announcement meetings. <span class="new">Updated Nov 2026</span></li>
-    <li><b>Location.</b> All members can reach it on Friday evening, for example Helsinki with a 3-hour flight.</li>
-    <li><b>Content.</b> A once-in-a-lifetime programme. The test: at least 5 out of 10 citizens would agree that it is a once-in-a-lifetime experience.</li>
-    <li><b>Room to talk.</b> Each event leaves enough time for meaningful conversations.</li>
-    <li><b>Gentlemen's style.</b> For example, no excessive partying.</li>
-    <li><b>Organisers.</b> New joiners organise at least 1 event, alone or in a pair. If there are not enough new joiners or they are not available, 1 or 2 experienced members step in.</li></ul></div></details>
-
-  <details id="payments"><summary><h3>Payments</h3><span>CHF 1'200 a year, due by 31 January</span></summary><div class="in">
-    <div class="fee"><div><b>CHF 1'200</b><span>Membership fee per year</span></div><div><b>31 January</b><span>Payment deadline</span></div><div><b>CHF 600</b><span>Budget per person and event</span></div></div><ul>
-    <li><b>Fee.</b> The yearly fee applies regardless of event participation. <span class="new">Updated Nov 2026</span></li>
-    <li><b>Skip a year.</b> A member can skip a year. In that case, he does not pay the fee for that year. <span class="new">New Nov 2026</span></li>
-    <li><b>Included.</b> Accommodation, activities and food for 2 physical events.</li>
-    <li><b>Not included.</b> Individual travel, for example the flight or the ride to the location.</li>
-    <li><b>Missed events.</b> The Society does not refund missed events.</li>
-    <li><b>New candidates.</b> They pay only the actual costs of their first event. This also applies if they register and cancel at short notice.</li>
-    <li><b>Higher budget.</b> The organiser can ask the treasurer for approval. The Society needs sufficient funds and the proposal needs a clear benefit.</li>
-    <li><b>Transparency.</b> At the end of each year, the treasurer reports the budget left from no-shows and unused event budgets.</li></ul></div></details>
-
-  <details id="people"><summary><h3>People</h3><span>Who can join, how it works and who does what</span></summary><div class="in">
-    <h4>Growth</h4><ul><li>The Society grows by 1 to 3 new members per event, so that relationships stay close.</li><li>We also recruit more junior candidates who already work full-time, so that the club grows in age span. <span class="new">New Nov 2026</span></li><li>Every member is encouraged to propose candidates.</li></ul>
-    <h4>A candidate meets all of these criteria</h4><ul><li><b>Recommendation.</b> At least 1 current member recommends him.</li><li><b>Employment.</b> He works full-time. We do not admit students; they can join once they have started a full-time job.</li><li><b>Language.</b> He speaks German.</li><li><b>Age.</b> No restriction.</li></ul>
-    <h4>And at least one of these</h4><ul><li><b>Career.</b> A position at MBB, GS, JP, MS, Blackstone, KKR, CVC, Waterland, Capvis, Partners Group, Altor or EQT.</li><li><b>Academia.</b> A Bachelor's or Master's degree from a top university: Oxford, Cambridge, LSE, LBS, INSEAD, M7, Ivy League, SIM HSG.</li><li><b>Wildcard.</b> A high performer in his field.</li></ul>
-    <h4>Personal qualities</h4><ul><li><b>Drive.</b> Knows what he wants and how to get there.</li><li><b>Motivation.</b> Wants to network and contribute to the Society.</li><li><b>Fit.</b> His personality matches the existing members.</li><li><b>Learner.</b> Is willing to learn.</li><li><b>Passion.</b> Is inspired by his job.</li><li><b>Respect.</b> Treats others with respect.</li><li><b>Collaboration.</b> Works well with others.</li><li><b>Integrity.</b> Is reliable and trustworthy.</li></ul>
-    <h4>How a candidate joins</h4><ol class="steps">
-    <li><span><b>Pitch.</b> The sponsor presents the candidate to the members, at the latest when the date poll for the next event opens. <span class="new">Updated Nov 2026</span></span></li>
-    <li><span><b>Screening.</b> The Selection Council decides if the candidate moves on.</span></li>
-    <li><span><b>First event.</b> The candidate joins a physical event. His sponsor introduces him.</span></li>
-    <li><span><b>Veto week.</b> For 1 week after the event, any member can veto the candidate. Vetoes are not anonymous.</span></li>
-    <li><span><b>Welcome.</b> The candidate becomes a member and is invited to the next event.</span></li></ol>
-    <h4>What the sponsor covers in his pitch</h4><ul><li><b>Motivation.</b> How motivated do you expect this person to be?</li><li><b>Background.</b> What is the person's background?</li><li><b>Connection.</b> Where do you know the person from?</li><li><b>Personality.</b> How would you describe the person?</li></ul>
-    <h4>Treasurer: Sebastian H.</h4><ul><li>Collects the yearly fee from all members by 31 January.</li><li>Gives the organisers access to the event budget.</li><li>Reports the budget and the use of funds twice a year.</li><li>Manages the bank account.</li></ul>
-    <h4>Selection Council and founders: Flo, Nick</h4><ul><li>Evaluate new candidates and tell them the decision.</li><li>Prepare the agenda for the Society's internal discussions and moderate them.</li></ul>
-    <h4>Event organisers: 1 or 2 members, new for each event</h4><ul><li>Organise and announce the physical event.</li><li>Book accommodation, activities and food for all participants.</li><li>Keep the cost within CHF 600 per person.</li></ul></div></details>
-
-  <details id="conduct"><summary><h3>Code of conduct</h3><span>Rights, duties and sanctions</span></summary><div class="in">
-    <h4>Rights</h4><ul><li><b>Participation.</b> Join all club events.</li><li><b>Voting.</b> Vote on new candidates after at least 1 event. Every vote counts the same.</li><li><b>Privacy.</b> Personal information and club participation stay confidential.</li><li><b>Transparency.</b> The accounting is open to all members.</li><li><b>Support.</b> Receive support from other members.</li><li><b>Exit.</b> Leave the Society without repercussions.</li></ul>
-    <h4>Duties</h4><ul><li><b>Take part.</b> Attend events, be present and realise your own ideas.</li><li><b>Represent the Society.</b> Treat its name, members and activities as confidential. We invite candidates; they do not apply.</li><li><b>Contribute to growth.</b> Organise an event, pay the yearly fee and pitch promising candidates.</li><li><b>Support.</b> Help other members as well as you can.</li></ul>
-    <h4>Sanctions</h4><ul><li>A legal committee of members decides on sanctions.</li><li>A yellow card is a warning. A red card is exclusion. 2 yellow cards equal 1 red card.</li></ul></div></details>
-
-  <details id="decisions"><summary><h3>Decision making</h3><span>1 member, 1 vote, absolute majority</span></summary><div class="in"><ul>
-    <li><b>Why.</b> A clear process prevents conflicts as the Society grows.</li>
-    <li><b>Who.</b> Every member who has joined at least 1 physical event and is present at the vote, in person or virtually.</li>
-    <li><b>What.</b> Everything that the roles or this rulebook do not define, and every change to this rulebook.</li>
-    <li><b>Notice.</b> Decisions are announced to all members before the meeting.</li>
-    <li><b>Debate.</b> All options are presented and members have time to debate before each vote.</li>
-    <li><b>Majority.</b> A decision needs an absolute majority. Every vote counts the same.</li></ul></div></details>
-
-  <details id="identity"><summary><h3>Identity and traditions</h3><span>What makes an Aeternum weekend</span></summary><div class="in"><ul>
-    <li><b>Logo.</b> A crown above a four-part knot, in sand on dark green.</li>
-    <li><b>Carbonara.</b> On Friday evening, we cook a legendary carbonara.</li>
-    <li><b>Dress up.</b> Each event has 1 occasion to dress up, for example the Saturday dinner.</li>
-    <li><b>Milestones.</b> On Saturday evening, we celebrate career milestones such as promotions and new jobs.</li>
-    <li><b>Warm introduction.</b> The sponsor introduces the new member.</li>
-    <li><b>Memories.</b> We publish 2 photos of each event here: 1 of the activity and 1 of the group dressed up.</li>
-    <li><b>Secrecy.</b> The organiser plans the event in secret and reveals it when he chooses.</li></ul></div></details>
+  <details id="purpose"><summary><h3>Purpose</h3><span>Lasting friendships, special events and a break from daily life</span><i aria-hidden="true"></i></summary><div class="in"><ul class="aim"><li>Build long-lasting relationships</li><li>Grow with and inspire each other</li><li>Experience special events</li><li>Take a break from daily life</li><li>Have fun together</li></ul></div></details>
+  <details id="programme"><summary><h3>Programme</h3><span>2 events a year, on weekends</span><i aria-hidden="true"></i></summary><div class="in"><dl><div><dt>Frequency</dt><dd>2 physical events a year, with an equal budget for each.</dd></div><div><dt>Time</dt><dd>Events take place on weekends. As a rule, members need no vacation days.</dd></div><div><dt>Date</dt><dd>Members agree on the date in a poll.</dd></div><div><dt>Announcement<small>Updated Nov 2026</small></dt><dd>The organiser announces the event in the chat, with as much or as little detail as he wants. There are no virtual announcement meetings.</dd></div><div><dt>Location</dt><dd>All members can reach it on Friday evening, for example Helsinki with a 3-hour flight.</dd></div><div><dt>Content</dt><dd>A once-in-a-lifetime programme. The test: at least 5 out of 10 citizens would agree that it is a once-in-a-lifetime experience.</dd></div><div><dt>Room to talk</dt><dd>Each event leaves enough time for meaningful conversations.</dd></div><div><dt>Gentlemen's style</dt><dd>For example, no excessive partying.</dd></div><div><dt>Organisers</dt><dd>New joiners organise at least 1 event, alone or in a pair. If there are not enough new joiners or they are not available, 1 or 2 experienced members step in.</dd></div></dl></div></details>
+  <details id="payments"><summary><h3>Payments</h3><span>CHF 1'200 a year, due by 31 January</span><i aria-hidden="true"></i></summary><div class="in"><div class="fee"><div><b>CHF 1'200</b><span>Membership fee per year</span></div><div><b>31 January</b><span>Payment deadline</span></div><div><b>CHF 600</b><span>Budget per person and event</span></div></div><dl><div><dt>Fee<small>Updated Nov 2026</small></dt><dd>The yearly fee applies regardless of event participation.</dd></div><div><dt>Skip a year<small>New Nov 2026</small></dt><dd>A member can skip a year. In that case, he does not pay the fee for that year.</dd></div><div><dt>Included</dt><dd>Accommodation, activities and food for 2 physical events.</dd></div><div><dt>Not included</dt><dd>Individual travel, for example the flight or the ride to the location.</dd></div><div><dt>Missed events</dt><dd>The Society does not refund missed events.</dd></div><div><dt>New candidates</dt><dd>They pay only the actual costs of their first event. This also applies if they register and cancel at short notice.</dd></div><div><dt>Higher budget</dt><dd>The organiser can ask the treasurer for approval. The Society needs sufficient funds and the proposal needs a clear benefit.</dd></div><div><dt>Transparency</dt><dd>At the end of each year, the treasurer reports the budget left from no-shows and unused event budgets.</dd></div></dl></div></details>
+  <details id="people"><summary><h3>People</h3><span>You work full-time, speak German and a member recommends you</span><i aria-hidden="true"></i></summary><div class="in"><section><h4>A candidate meets all of these criteria</h4><dl><div><dt>Recommendation</dt><dd>At least 1 current member recommends him.</dd></div><div><dt>Employment</dt><dd>He works full-time. We do not admit students; they can join once they have started a full-time job.</dd></div><div><dt>Language</dt><dd>He speaks German.</dd></div><div><dt>Age</dt><dd>No restriction.</dd></div></dl></section><section><h4>And at least one of these</h4><dl><div><dt>Career</dt><dd>A position at MBB, GS, JP, MS, Blackstone, KKR, CVC, Waterland, Capvis, Partners Group, Altor or EQT.</dd></div><div><dt>Academia</dt><dd>A Bachelor's or Master's degree from a top university: Oxford, Cambridge, LSE, LBS, INSEAD, M7, Ivy League, SIM HSG.</dd></div><div><dt>Wildcard</dt><dd>A high performer in his field.</dd></div></dl></section><section><h4>Personal qualities</h4><dl class="two"><div><dt>Drive</dt><dd>Knows what he wants and how to get there.</dd></div><div><dt>Motivation</dt><dd>Wants to network and contribute to the Society.</dd></div><div><dt>Fit</dt><dd>His personality matches the existing members.</dd></div><div><dt>Learner</dt><dd>Is willing to learn.</dd></div><div><dt>Passion</dt><dd>Is inspired by his job.</dd></div><div><dt>Respect</dt><dd>Treats others with respect.</dd></div><div><dt>Collaboration</dt><dd>Works well with others.</dd></div><div><dt>Integrity</dt><dd>Is reliable and trustworthy.</dd></div></dl></section><section><h4>How a candidate joins</h4><ol class="steps"><li><b>Pitch</b> <small>Updated Nov 2026</small><span>The sponsor presents the candidate to the members, at the latest when the date poll for the next event opens.</span></li><li><b>Screening</b> <span>The Selection Council decides if the candidate moves on.</span></li><li><b>First event</b> <span>The candidate joins a physical event. His sponsor introduces him.</span></li><li><b>Veto week</b> <span>For 1 week after the event, any member can veto the candidate. Vetoes are not anonymous.</span></li><li><b>Welcome</b> <span>The candidate becomes a member and is invited to the next event.</span></li></ol></section><section><h4>What the sponsor covers in his pitch</h4><dl><div><dt>Motivation</dt><dd>How motivated do you expect this person to be?</dd></div><div><dt>Background</dt><dd>What is the person's background?</dd></div><div><dt>Connection</dt><dd>Where do you know the person from?</dd></div><div><dt>Personality</dt><dd>How would you describe the person?</dd></div></dl></section><section><h4>Growth</h4><ul class="plain"><li>The Society grows by 1 to 3 new members per event, so that relationships stay close.</li><li>We also recruit more junior candidates who already work full-time, so that the club grows in age span. <small>New Nov 2026</small></li><li>Every member is encouraged to propose candidates.</li></ul></section><section><h4>Who does what</h4><dl class="roles"><div><dt>Treasurer<em>Sebastian H.</em></dt><dd><ul><li>Collects the yearly fee from all members by 31 January.</li><li>Gives the organisers access to the event budget.</li><li>Reports the budget and the use of funds twice a year.</li><li>Manages the bank account.</li></ul></dd></div><div><dt>Selection Council and founders<em>Flo, Nick</em></dt><dd><ul><li>Evaluate new candidates and tell them the decision.</li><li>Prepare the agenda for the Society's internal discussions and moderate them.</li></ul></dd></div><div><dt>Event organisers<em>1 or 2 members, new for each event</em></dt><dd><ul><li>Organise and announce the physical event.</li><li>Book accommodation, activities and food for all participants.</li><li>Keep the cost within CHF 600 per person.</li></ul></dd></div></dl></section></div></details>
+  <details id="conduct"><summary><h3>Code of conduct</h3><span>Take part, stay discreet and support each other</span><i aria-hidden="true"></i></summary><div class="in"><section><h4>Rights</h4><dl><div><dt>Participation</dt><dd>Join all club events.</dd></div><div><dt>Voting</dt><dd>Vote on new candidates after at least 1 event. Every vote counts the same.</dd></div><div><dt>Privacy</dt><dd>Personal information and club participation stay confidential.</dd></div><div><dt>Transparency</dt><dd>The accounting is open to all members.</dd></div><div><dt>Support</dt><dd>Receive support from other members.</dd></div><div><dt>Exit</dt><dd>Leave the Society without repercussions.</dd></div></dl></section><section><h4>Duties</h4><dl><div><dt>Take part</dt><dd>Attend events, be present and realise your own ideas.</dd></div><div><dt>Represent the Society</dt><dd>Treat its name, members and activities as confidential. We invite candidates; they do not apply.</dd></div><div><dt>Contribute to growth</dt><dd>Organise an event, pay the yearly fee and pitch promising candidates.</dd></div><div><dt>Support</dt><dd>Help other members as well as you can.</dd></div></dl></section><section><h4>Sanctions</h4><ul class="plain"><li>A legal committee of members decides on sanctions.</li><li>A yellow card is a warning. A red card is exclusion. 2 yellow cards equal 1 red card.</li></ul></section></div></details>
+  <details id="decisions"><summary><h3>Decision making</h3><span>1 member, 1 vote. The absolute majority decides</span><i aria-hidden="true"></i></summary><div class="in"><dl><div><dt>Why</dt><dd>A clear process prevents conflicts as the Society grows.</dd></div><div><dt>Who</dt><dd>Every member who has joined at least 1 physical event and is present at the vote, in person or virtually.</dd></div><div><dt>What</dt><dd>Everything that the roles or these guidelines do not define, and every change to these guidelines.</dd></div><div><dt>Notice</dt><dd>Decisions are announced to all members before the meeting.</dd></div><div><dt>Debate</dt><dd>All options are presented and members have time to debate before each vote.</dd></div><div><dt>Majority</dt><dd>A decision needs an absolute majority. Every vote counts the same.</dd></div></dl></div></details>
+  <details id="identity"><summary><h3>Identity and traditions</h3><span>Carbonara on Friday, dressed up on Saturday</span><i aria-hidden="true"></i></summary><div class="in"><dl><div><dt>Logo</dt><dd>A crown above a four-part knot, in sand on dark green.</dd></div><div><dt>Carbonara</dt><dd>On Friday evening, we cook a legendary carbonara.</dd></div><div><dt>Dress up</dt><dd>Each event has 1 occasion to dress up, for example the Saturday dinner.</dd></div><div><dt>Milestones</dt><dd>On Saturday evening, we celebrate career milestones such as promotions and new jobs.</dd></div><div><dt>Warm introduction</dt><dd>The sponsor introduces the new member.</dd></div><div><dt>Memories</dt><dd>We publish 2 photos of each event here: 1 of the activity and 1 of the group dressed up.</dd></div><div><dt>Secrecy</dt><dd>The organiser plans the event in secret and reveals it when he chooses.</dd></div></dl></div></details>
+  <details id="log"><summary><h3>Club decisions</h3><span>Last meeting on 22 November 2026</span><i aria-hidden="true"></i></summary><div class="in"><dl><div><dt><time datetime="2026-11-22">22 November 2026</time></dt><dd>Events are announced in the chat, without virtual meetings. New joiners are flagged by the date poll. The yearly fee applies regardless of participation, is due by 31 January and can be skipped for a year. We recruit more junior candidates.</dd></div><div><dt><time datetime="2025-03-02">2 March 2025</time></dt><dd>Members who miss events show their commitment with a club contribution or 50% of the event fee. The fee guideline of November 2026 replaces this decision.</dd></div><div><dt><time datetime="2024-11-24">24 November 2024</time></dt><dd>Refunds for missed events depend on the agreed date. The fee guideline of November 2026 replaces this decision.</dd></div><div><dt><time datetime="2024-07-14">14 July 2024</time></dt><dd>New candidates pay only the actual costs. The Society adopts its traditions: sponsor introduction, 2 photos per event, 1 dressed-up occasion and career milestones on Saturday.</dd></div></dl></div></details>
   </div>
 </div></section>
-
-<style>
-.log{background:var(--sky)}
-.log .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,6vw,88px)}
-.log ol{list-style:none;margin:0;padding:0}
-.log li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 24px;padding:20px 0;border-top:1px solid #bfc5c2}
-.log time{font:18px/1.5 "Libre Caslon Text",Georgia,serif}
-@media(max-width:860px){.log .wrap,.log li{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="log band" id="log"><div class="wrap"><h2>Club decisions</h2><ol>
-  <li><time datetime="2026-11-22">22 November 2026</time><p>Events are announced in the chat, without virtual meetings. New joiners are flagged by the date poll. The yearly fee applies regardless of participation, is due by 31 January and can be skipped for a year. We recruit more junior candidates.</p></li>
-  <li><time datetime="2025-03-02">2 March 2025</time><p>Members who miss events show their commitment with a club contribution or 50% of the event fee. The fee rule of November 2026 replaces this decision.</p></li>
-  <li><time datetime="2024-11-24">24 November 2024</time><p>Refunds for missed events depend on the agreed date. The fee rule of November 2026 replaces this decision.</p></li>
-  <li><time datetime="2024-07-14">14 July 2024</time><p>New candidates pay only the actual costs. The Society adopts its traditions: sponsor introduction, 2 photos per event, 1 dressed-up occasion and career milestones on Saturday.</p></li>
-</ol></div></section>
 </main>
-
-<style>
-footer{background:var(--green);color:var(--mist);padding-block:44px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;align-items:baseline}
-footer .wrap{align-items:center}
-footer .lock{color:#d3d3c4;text-align:center}footer .lock .mark{height:46px;margin:0 auto 12px}footer .logo{display:block;font-size:20px}
-</style>
-<footer><div class="wrap"><div class="lock"><svg class="mark" viewBox="0 6 204 268" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="14" stroke-miterlimit="9"><path d="M20 92 76 103 176 202 184 260 128 249 28 150Z"/><path d="M184 92 128 103 28 202 20 260 76 249 176 150Z"/></g><path fill="currentColor" d="M53 30h13v18h28V16h16v32h28V30h13v33H53Z"/></svg><span class="logo">ÆTERNUM<br>SOCIETY</span></div><span>Membership is by invitation of a member.</span><span>© Aeternum Society</span></div></footer>
-
+<footer><svg role="img" aria-label="Aeternum Society" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480"><g transform="translate(203 0) scale(.755)"><g fill="none" stroke="currentColor" stroke-width="14" stroke-miterlimit="9"><path d="M20 92 76 103 176 202 184 260 128 249 28 150Z"/><path d="M184 92 128 103 28 202 20 260 76 249 176 150Z"/></g><path fill="currentColor" d="M53 30h13v18h28V16h16v32h28V30h13v33H53Z"/></g><path fill="currentColor" d="M102.1 340.0V331.8H63.2V306.8H98.4V298.6H63.2V275.3H100.3V267.1H38.1L8.2 340.0H18.5L27.0 318.6H53.9V340.0ZM53.9 310.4H30.1L43.9 275.3H53.9ZM169.4 275.3V267.1H112.2V275.3H136.2V340.0H145.5V275.3ZM235.5 340.0V331.8H192.5V306.8H232.2V298.6H192.5V275.3H233.7V267.1H183.2V340.0ZM311.9 340.0V337.7C308.4 335.3 307.6 332.7 307.4 323.0C307.2 311.0 305.4 307.4 297.6 304.0C305.8 300.0 309.1 294.9 309.1 286.6C309.1 274.0 301.1 267.1 286.9 267.1H253.2V340.0H262.6V308.6H286.6C294.8 308.6 298.6 312.6 298.6 321.6L298.4 328.1C298.4 332.6 299.2 337.0 300.6 340.0ZM299.4 287.9C299.4 296.5 294.9 300.4 285.1 300.4H262.6V275.3H285.1C295.4 275.3 299.4 279.7 299.4 287.9ZM383.8 340.0V267.1H374.9V326.7L336.8 267.1H326.8V340.0H335.5V280.9L373.2 340.0ZM458.8 317.8V267.1H449.5V317.8C449.5 327.6 442.4 333.6 430.7 333.6C419.8 333.6 412.1 328.4 412.1 317.8V267.1H402.8V317.8C402.8 332.6 413.4 341.8 430.7 341.8C447.8 341.8 458.8 332.4 458.8 317.8ZM545.6 340.0V267.1H532.8L511.5 330.6L489.9 267.1H477.0V340.0H485.8V278.9L506.5 340.0H516.3L536.8 278.9V340.0ZM113.6 442.0C113.6 433.0 108.0 426.4 98.1 423.7L79.8 418.8C71.0 416.5 67.8 413.6 67.8 408.0C67.8 400.6 74.3 395.1 84.1 395.1C95.7 395.1 102.3 400.4 102.3 409.9H111.1C111.1 395.6 101.2 387.3 84.4 387.3C68.4 387.3 58.5 396.1 58.5 409.3C58.5 418.2 63.2 423.8 72.8 426.3L90.9 431.1C100.1 433.5 104.3 437.2 104.3 442.9C104.3 450.9 98.3 455.6 85.7 455.6C71.9 455.6 65.1 448.7 65.1 438.3H56.3C56.3 455.5 67.9 463.8 85.1 463.8C103.6 463.8 113.6 455.0 113.6 442.0ZM195.4 426.7C195.4 403.2 181.5 387.3 160.1 387.3C139.2 387.3 125.0 403.3 125.0 426.1C125.0 448.9 139.2 463.8 160.2 463.8C181.6 463.8 195.4 448.1 195.4 426.7ZM186.1 426.5C186.1 444.1 175.6 455.6 160.2 455.6C144.7 455.6 134.3 444.1 134.3 426.1C134.3 408.1 144.7 395.5 160.1 395.5C175.9 395.5 186.1 408.1 186.1 426.5ZM269.7 435.4H260.1C257.9 449.2 252.1 455.6 239.8 455.6C225.3 455.6 216.1 444.5 216.1 426.3C216.1 407.6 224.9 395.5 239.0 395.5C250.4 395.5 256.4 400.6 258.7 411.7H268.2C265.3 395.7 256.1 387.3 240.1 387.3C218.0 387.3 206.8 405.1 206.8 426.4C206.8 447.7 218.3 463.8 239.7 463.8C257.5 463.8 267.5 454.4 269.7 435.4ZM296.5 462.0V389.1H287.2V462.0ZM369.3 462.0V453.8H326.3V428.8H366.0V420.6H326.3V397.3H367.5V389.1H317.0V462.0ZM437.0 397.3V389.1H379.8V397.3H403.8V462.0H413.1V397.3ZM507.9 389.1H496.8L476.0 424.6L454.6 389.1H443.1L471.2 433.4V462.0H480.5V433.4Z"/></svg></footer>
 <script>
 {
-const ds=[...document.querySelectorAll('#chapters details')],all=document.getElementById('all');
+const ds=[...document.querySelectorAll('#chapters details')],all=document.getElementById('all'),top=document.querySelector('.top');
 const sync=()=>{const o=ds.every(d=>d.open);all.textContent=o?'Close all chapters':'Open all chapters';all.setAttribute('aria-expanded',o)};
 all.addEventListener('click',()=>{const o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o)});
 ds.forEach(d=>d.addEventListener('toggle',sync));
-const jump=()=>{const d=ds.find(d=>'#'+d.id===location.hash);if(d){d.open=true;d.scrollIntoView()}};
+const jump=()=>{if(location.hash==='#rulebook'){document.getElementById('guidelines').scrollIntoView();return}const d=ds.find(d=>'#'+d.id===location.hash);if(d){d.open=true;d.scrollIntoView()}};
 addEventListener('hashchange',jump);jump();
+const bar=()=>top.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',bar,{passive:true});bar();
 }
 </script>
 </body>
