@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aeternum Society</title>
 <meta name="claude:search" content="One-page website of the Aeternum Society, a gentlemen's club. It shows the next event, past events with black and white photos, the full rulebook in seven chapters that open and close, and a log of club decisions. Silver sky, alpine panorama and deep green, with classic serif titles. Also known as club website, club rules, guidelines page.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#e6e7e6">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="A gentlemen's club for ambitious young professionals. Since 2022.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-:root{--green:#14261f;--deep:#0d1a15;--sky:#e6e7e6;--paper:#f6f7f6;--ink:#17201c;--soft:#4d5a54;--mist:#c3cdc8;--brass:#c6a663;--brassdark:#7a5f22;--rule:#cfd5d2}
+:root{--green:#10251c;--deep:#0d1a15;--sky:#e6e7e6;--paper:#f6f7f6;--ink:#17201c;--soft:#4d5a54;--mist:#c3cdc8;--brass:#c6a663;--brassdark:#7a5f22;--rule:#cfd5d2}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
@@ -29,13 +31,15 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 .top{position:sticky;top:0;z-index:5;background:var(--sky);border-bottom:1px solid #d3d6d4}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 .top a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.brand{font:20px "Libre Caslon Text",Georgia,serif;white-space:nowrap}
+.brand{gap:12px;white-space:nowrap}
+.mark{display:block;height:32px;width:auto;flex:none}
+.logo{font:400 16px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.04em}
 .top nav{display:flex;gap:clamp(14px,3vw,36px)}
 .top nav a:hover{text-decoration:underline;text-underline-offset:6px}
-@media(max-width:560px){.brand{font-size:17px}.top nav{font-size:15px}.top nav .opt{display:none}}
+@media(max-width:560px){.brand{gap:9px}.logo{font-size:13px}.mark{height:28px}.top nav{font-size:15px}.top nav .opt{display:none}}
 </style>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#top">Aeternum Society</a>
+  <a class="brand" href="#top" aria-label="Aeternum Society, to the top"><svg class="mark" viewBox="0 6 204 268" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="14" stroke-miterlimit="9"><path d="M20 92 76 103 176 202 184 260 128 249 28 150Z"/><path d="M184 92 128 103 28 202 20 260 76 249 176 150Z"/></g><path fill="currentColor" d="M53 30h13v18h28V16h16v32h28V30h13v33H53Z"/></svg><span class="logo">ÆTERNUM SOCIETY</span></a>
   <nav aria-label="Main"><a class="opt" href="#next">Next event</a><a href="#events">Events</a><a href="#rulebook">Rulebook</a></nav>
 </div></header>
 
@@ -48,7 +52,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--green);text-decoration:none;font-weight:600;background:none;color:var(--green);font-size:16px;font-family:inherit;cursor:pointer}
 .btn.full{background:var(--green);color:#fff}.btn:hover{background:var(--deep);color:#fff}
 .alps{position:relative;margin-top:16px;height:clamp(230px,40vh,470px);background:url(img/alps.jpg) 42% bottom/cover}
-.alps::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--sky),#e6e7e600 24%,#14261f00 62%,var(--green))}
+.alps::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--sky),#e6e7e600 24%,#10251c00 62%,var(--green))}
 </style>
 <section class="hero"><div class="wrap">
   <h1>Aeternum Society</h1>
@@ -93,7 +97,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
   <p>A walk through a historic college court and an evening in black tie in the wood-panelled hall.<span>Hosts: Levi, Seb</span></p></header>
   <div class="ph"><img src="img/cambridge-1.jpg" loading="lazy" alt="Members in black tie in the college hall"><img src="img/cambridge-2.jpg" loading="lazy" alt="Members in dinner jackets in the college court"></div></article>
 
-  <article class="ev"><header><div><time datetime="2025-09-19">19 to 21 September 2025</time><h3>Yacht cruise in Cannes</h3></div>
+  <article class="ev tall"><header><div><time datetime="2025-09-19">19 to 21 September 2025</time><h3>Yacht cruise in Cannes</h3></div>
   <p>A private yacht along the coast, snorkelling in clear water and an evening in an Italian pizzeria.<span>Hosts: Gil, Flo</span></p></header>
   <div class="ph"><img src="img/cannes-1.jpg" alt="Members on the quay in Cannes in front of the yacht"><img src="img/cannes-2.jpg" alt="Members on the bow of the yacht at sea"></div></article>
 
@@ -101,7 +105,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
   <p>Clay pigeon shooting, a round of golf and private drinks in a leather-clad lounge.<span>Hosts: Hannes, Nick</span></p></header>
   <div class="ph"><img src="img/copenhagen-1.jpg" loading="lazy" alt="Members in a private lounge in Copenhagen"><img src="img/copenhagen-2.jpg" loading="lazy" alt="Members at the clay pigeon range"></div></article>
 
-  <article class="ev"><header><div><time datetime="2024-11-22">22 to 24 November 2024</time><h3>Flying and wine tasting in Bozen</h3></div>
+  <article class="ev tall"><header><div><time datetime="2024-11-22">22 to 24 November 2024</time><h3>Flying and wine tasting in Bozen</h3></div>
   <p>A private helicopter flight over the Dolomites, then a tour and tasting at the St. Michael-Eppan winery in South Tyrol.<span>Hosts: Max, Seb</span></p></header>
   <div class="ph"><img src="img/bozen-1.jpg" loading="lazy" alt="Members in the barrel cellar of the winery"><img src="img/bozen-2.jpg" loading="lazy" alt="Members in front of the helicopter"></div></article>
 
@@ -113,7 +117,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}
   <p>A sailing trip on the Starnberger See in Bavaria.<span>Hosts: Leo, Jojo</span></p></header>
   <div class="ph"><img src="img/starnberg-1.jpg" loading="lazy" alt="Members on the sailing boat"><img src="img/starnberg-2.jpg" loading="lazy" alt="Members at minigolf by the lake"></div></article>
 
-  <article class="ev"><header><div><time datetime="2023-03-03">3 to 5 March 2023</time><h3>Alpine skiing</h3></div>
+  <article class="ev tall"><header><div><time datetime="2023-03-03">3 to 5 March 2023</time><h3>Alpine skiing</h3></div>
   <p>A ski weekend in the Swiss Alps with wellness and a steakhouse dinner.<span>Hosts: Nick, Flo</span></p></header>
   <div class="ph"><img src="img/ski-1.jpg" loading="lazy" alt="Members on the slope in the sun"><img src="img/ski-2.jpg" loading="lazy" alt="Members on the chairlift"></div></article>
 </div></section>
@@ -203,6 +207,7 @@ summary:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-un
     <li><b>Majority.</b> A decision needs an absolute majority. Every vote counts the same.</li></ul></div></details>
 
   <details id="identity"><summary><h3>Identity and traditions</h3><span>What makes an Aeternum weekend</span></summary><div class="in"><ul>
+    <li><b>Logo.</b> A crown above a four-part knot, in sand on dark green.</li>
     <li><b>Carbonara.</b> On Friday evening, we cook a legendary carbonara.</li>
     <li><b>Dress up.</b> Each event has 1 occasion to dress up, for example the Saturday dinner.</li>
     <li><b>Milestones.</b> On Saturday evening, we celebrate career milestones such as promotions and new jobs.</li>
@@ -231,9 +236,10 @@ summary:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-un
 <style>
 footer{background:var(--green);color:var(--mist);padding-block:44px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;align-items:baseline}
-footer b{font:400 24px "Libre Caslon Text",Georgia,serif;color:#fff}
+footer .wrap{align-items:center}
+footer .lock{color:#d3d3c4;text-align:center}footer .lock .mark{height:46px;margin:0 auto 12px}footer .logo{display:block;font-size:20px}
 </style>
-<footer><div class="wrap"><b>Aeternum Society</b><span>Membership is by invitation of a member.</span><span>© Aeternum Society</span></div></footer>
+<footer><div class="wrap"><div class="lock"><svg class="mark" viewBox="0 6 204 268" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="14" stroke-miterlimit="9"><path d="M20 92 76 103 176 202 184 260 128 249 28 150Z"/><path d="M184 92 128 103 28 202 20 260 76 249 176 150Z"/></g><path fill="currentColor" d="M53 30h13v18h28V16h16v32h28V30h13v33H53Z"/></svg><span class="logo">ÆTERNUM<br>SOCIETY</span></div><span>Membership is by invitation of a member.</span><span>© Aeternum Society</span></div></footer>
 
 <script>
 {
