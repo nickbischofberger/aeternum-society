@@ -9,4 +9,4 @@ One-page website of the Aeternum Society: https://aeternum-society.com
 ## Add an event
 
 1. Add 2 greyscale JPG photos to `img/` (4:3, about 1400 x 1050 px).
-2. Copy the newest `<article class="ev tall">` block in `index.html`, put it on top and change the text.
+2. Copy the newest `<article class="ev">` block in `index.html`, put it on top and change the text.
